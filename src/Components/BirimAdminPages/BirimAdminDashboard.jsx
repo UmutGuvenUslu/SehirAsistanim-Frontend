@@ -13,6 +13,7 @@ import "ol/ol.css";
 
 import ComplaintPieChart from "../AdminPages/ComplaintPieChart";
 import ComplaintSolvedRateChart from "../AdminPages/ComplaintSolvedRateChart";
+import { API_BASE_URL } from "../../config";
 
 // Token çözümleyici (debug amaçlı sadece role görmek için)
 const decodeToken = (token) => {
@@ -66,11 +67,11 @@ export default function BirimAdminDashboard() {
     const axiosConfig = { headers: { Authorization: `Bearer ${token}` } };
 
     Promise.all([
-      axios.get("https://sehirasistanim-backend-production.up.railway.app/Kullanici/TotalKullaniciSayisi", axiosConfig),
-      axios.get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/TotalSikayetSayisi", axiosConfig),
-      axios.get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/CozulenSikayetSayisi", axiosConfig),
-      axios.get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/BekleyenSikayetSayisi", axiosConfig),
-      axios.get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/GetAll", axiosConfig),
+      axios.get(`${API_BASE_URL}/Kullanici/TotalKullaniciSayisi`, axiosConfig),
+      axios.get(`${API_BASE_URL}/Sikayet/TotalSikayetSayisi`, axiosConfig),
+      axios.get(`${API_BASE_URL}/Sikayet/CozulenSikayetSayisi`, axiosConfig),
+      axios.get(`${API_BASE_URL}/Sikayet/BekleyenSikayetSayisi`, axiosConfig),
+      axios.get(`${API_BASE_URL}/Sikayet/GetAll`, axiosConfig),
     ])
       .then(([usersRes, totalRes, resolvedRes, pendingRes, allRes]) => {
         setTotalUsers(usersRes.data ?? 0);

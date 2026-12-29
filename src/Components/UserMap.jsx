@@ -21,6 +21,7 @@ import { getDistance } from "geolib";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { API_BASE_URL } from "../config";
 
 const supabaseUrl = "https://arnkottoxfmcbepsjjpj.supabase.co";
 const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFybmtvdHRveGZtY2JlcHNqanBqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NjM5NjcsImV4cCI6MjA3NzMzOTk2N30.gqiNIoqFNDAhCtJODZyZs-UgAVCOrXrjlxuhrPy6uxY";
@@ -88,7 +89,7 @@ const UserMap = ({ selectedCoordinate, onCoordinateSelect }) => {
 
   useEffect(() => {
     axios
-      .get("https://sehirasistanim-backend-production.up.railway.app/SikayetTuru/GetAll")
+      .get(`${API_BASE_URL}/SikayetTuru/GetAll`)
       .then((res) => {
         setKategori(res.data);
         setValue("category", res.data[0]?.id || "");
@@ -160,7 +161,7 @@ const UserMap = ({ selectedCoordinate, onCoordinateSelect }) => {
     if (!vectorSourceRef.current) return;
 
     axios
-      .get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/GetAll", {
+      .get(`${API_BASE_URL}/Sikayet/GetAll`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
@@ -229,7 +230,7 @@ const UserMap = ({ selectedCoordinate, onCoordinateSelect }) => {
 
     try {
       const response = await axios.put(
-        `https://sehirasistanim-backend-production.up.railway.app/SikayetDogrulama/IncrementDogrulama?sikayetId=${data.id}&kullanciId=${getUserIdFromToken(token)}`,
+        `${API_BASE_URL}/SikayetDogrulama/IncrementDogrulama?sikayetId=${data.id}&kullanciId=${getUserIdFromToken(token)}`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -608,7 +609,7 @@ const UserMap = ({ selectedCoordinate, onCoordinateSelect }) => {
       };
 
       await axios.post(
-        "https://sehirasistanim-backend-production.up.railway.app/Sikayet/Add",
+        `${API_BASE_URL}/Sikayet/Add`,
         body,
         { headers: { Authorization: `Bearer ${token}` } }
       );

@@ -9,6 +9,7 @@ import {
   CalendarDaysIcon,
   UserCircleIcon,
 } from "@heroicons/react/24/outline";
+import { API_BASE_URL } from "../config";
 
 // JWT token'dan kullanıcı ID’sini decode eden yardımcı fonksiyon
 function parseJwt(token) {
@@ -44,7 +45,7 @@ export default function Profilim() {
     }
 
     axios
-      .get(`https://sehirasistanim-backend-production.up.railway.app/Kullanici/GetById/${userId}`, {
+      .get(`${API_BASE_URL}/Kullanici/GetById/${userId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

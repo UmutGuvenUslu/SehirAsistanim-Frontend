@@ -3,6 +3,7 @@ import DataTable from "react-data-table-component";
 import { PencilIcon, TrashIcon, PlusIcon } from "@heroicons/react/24/outline";
 import Swal from "sweetalert2";
 import axios from "axios";
+import { API_BASE_URL } from "../../config";
 
 export default function UserManagement() {
   const [search, setSearch] = useState("");
@@ -13,7 +14,7 @@ export default function UserManagement() {
   const [roltypes, setRolTypes] = useState([]);
   const [visiblePasswords, setVisiblePasswords] = useState({});
 
-  const API_URL = "https://sehirasistanim-backend-production.up.railway.app/Kullanici";
+  const API_URL = `${API_BASE_URL}/Kullanici`;
 
   // Rol isim/id eşlemesi için yardımcı obje
   const roleMap = Object.fromEntries(roltypes.map(r => [r.id, r.name]));
@@ -22,7 +23,7 @@ export default function UserManagement() {
   // Rol türlerini sadece bir kere yükle
   useEffect(() => {
     axios
-      .get("https://sehirasistanim-backend-production.up.railway.app/RolTuru/GetRolTurleri")
+      .get(`${API_BASE_URL}/RolTuru/GetRolTurleri`)
       .then((res) => {
         setRolTypes(res.data);
       })

@@ -7,6 +7,7 @@ import Modal from "./Modal";
 import axios from "axios";
 import photo from "./photo.jpg";
 import { toast } from "react-toastify";
+import { API_BASE_URL } from "../config";
 
 // Bugünkü tarih (gelecek tarih seçimini engellemek için)
 const today = new Date().toISOString().split("T")[0];
@@ -161,7 +162,7 @@ export default function Register() {
     setLoadingSubmit(true);
     try {
       const checkResponse = await axios.get(
-        "https://sehirasistanim-backend-production.up.railway.app/api/auth/IsEmailRegistered",
+        `${API_BASE_URL}/api/auth/IsEmailRegistered`,
         { params: { email: data.Email } }
       );
 
@@ -172,7 +173,7 @@ export default function Register() {
       }
 
       await axios.post(
-        "https://sehirasistanim-backend-production.up.railway.app/api/auth/send-verification-code",
+        `${API_BASE_URL}/api/auth/send-verification-code`,
         null,
         { params: { email: data.Email } }
       );
@@ -190,7 +191,7 @@ export default function Register() {
     setLoadingVerify(true);
     try {
       const response = await axios.post(
-        "https://sehirasistanim-backend-production.up.railway.app/api/auth/verify-and-register",
+        `${API_BASE_URL}/api/auth/verify-and-register`,
         {
           ...formData,
           Kod: verificationCode,

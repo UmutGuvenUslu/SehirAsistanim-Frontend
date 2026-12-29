@@ -13,6 +13,7 @@ import "ol/ol.css";
 
 import ComplaintPieChart from "./ComplaintPieChart";
 import ComplaintSolvedRateChart from "./ComplaintSolvedRateChart";
+import { API_BASE_URL } from "../../config";
 
 export default function Dashboard() {
   const mapRef = useRef(null);
@@ -30,19 +31,19 @@ export default function Dashboard() {
   useEffect(() => {
     const token = localStorage.getItem("token");
     Promise.all([
-      axios.get("https://sehirasistanim-backend-production.up.railway.app/Kullanici/TotalKullaniciSayisi", {
+      axios.get(`${API_BASE_URL}/Kullanici/TotalKullaniciSayisi`, {
         headers: { Authorization: `Bearer ${token}` },
       }),
-      axios.get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/TotalSikayetSayisi", {
+      axios.get(`${API_BASE_URL}/Sikayet/TotalSikayetSayisi`, {
         headers: { Authorization: `Bearer ${token}` },
       }),
-      axios.get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/CozulenSikayetSayisi", {
+      axios.get(`${API_BASE_URL}/Sikayet/CozulenSikayetSayisi`, {
         headers: { Authorization: `Bearer ${token}` },
       }),
-      axios.get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/BekleyenSikayetSayisi", {
+      axios.get(`${API_BASE_URL}/Sikayet/BekleyenSikayetSayisi`, {
         headers: { Authorization: `Bearer ${token}` },
       }),
-      axios.get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/GetAll", {
+      axios.get(`${API_BASE_URL}/Sikayet/GetAll`, {
         headers: { Authorization: `Bearer ${token}` },
       }),
     ])

@@ -14,6 +14,7 @@ import { PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 import Swal from "sweetalert2";
 import axios from "axios";
 import { defaults as defaultControls } from "ol/control";
+import { API_BASE_URL } from "../../config";
 
 // SVG Icons
 const FormIcon = (props) => (
@@ -96,7 +97,7 @@ export default function AdminComplaintSolutions() {
 
   const getComplaintTypes = async () => {
     try {
-      const res = await axios.get("https://sehirasistanim-backend-production.up.railway.app/SikayetTuru/GetAll");
+      const res = await axios.get(`${API_BASE_URL}/SikayetTuru/GetAll`);
       setComplaintTypes(res.data);
     } catch (err) {
       console.error("Şikayet türleri çekilemedi:", err);
@@ -116,7 +117,7 @@ export default function AdminComplaintSolutions() {
 
   const getComplaints = async () => {
     try {
-      const res = await axios.get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/GetAll");
+      const res = await axios.get(`${API_BASE_URL}/Sikayet/GetAll`);
       const mapped = res.data.map((item) => ({
         id: item.id,
         title: item.baslik || "Başlık Yok",
@@ -252,7 +253,7 @@ export default function AdminComplaintSolutions() {
     try {
       const token = localStorage.getItem("token");
       await axios.put(
-        `https://sehirasistanim-backend-production.up.railway.app/Sikayet/UpdateDurum/${id}/${newStatus}`,
+        `${API_BASE_URL}/Sikayet/UpdateDurum/${id}/${newStatus}`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -278,7 +279,7 @@ export default function AdminComplaintSolutions() {
       try {
         const token = localStorage.getItem("token");
         await axios.delete(
-          `https://sehirasistanim-backend-production.up.railway.app/Sikayet/Delete/${id}`,
+          `${API_BASE_URL}/Sikayet/Delete/${id}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         await getComplaints();
@@ -328,7 +329,7 @@ const handleEdit = (complaint) => {
       };
 
       await axios.put(
-        "https://sehirasistanim-backend-production.up.railway.app/Sikayet/Update",
+        `${API_BASE_URL}/Sikayet/Update`,
         payload,
         { headers: { Authorization: `Bearer ${token}` } }
       );

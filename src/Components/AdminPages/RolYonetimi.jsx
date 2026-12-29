@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import DataTable from "react-data-table-component";
 import Swal from "sweetalert2";
+import { API_BASE_URL } from "../../config";
 
-const apiBaseUrl = "https://sehirasistanim-backend-production.up.railway.app/RolTuru";
+const apiBaseUrl = `${API_BASE_URL}/RolTuru`;
 
 export default function RolYonetimi() {
     const [rolListesi, setRolListesi] = useState([]);

@@ -41,7 +41,13 @@ npm install
 npm run dev
 ```
 
-The API address is written directly in the source files. Replace `https://sehirasistanim-backend-production.up.railway.app` under `src/` with your own backend address. To store photos in your own project, change the Supabase settings as well.
+To use your own backend, copy `.env.example` to `.env.local` and set its address:
+
+```bash
+VITE_API_BASE_URL=https://your-backend.example.com
+```
+
+Restart the dev server after changing it. To store photos in your own project, change the Supabase settings in the source files as well.
 
 ## Team
 

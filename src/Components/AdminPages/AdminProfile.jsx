@@ -9,6 +9,7 @@ import {
   CalendarDaysIcon,
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
+import { API_BASE_URL } from "../../config";
 
 // JWT çözümleme
 function parseJwt(token) {
@@ -46,7 +47,7 @@ export default function AdminProfile() {
 
     axios
       .get(
-        `https://sehirasistanim-backend-production.up.railway.app/Kullanici/GetById/${userId}`,
+        `${API_BASE_URL}/Kullanici/GetById/${userId}`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }

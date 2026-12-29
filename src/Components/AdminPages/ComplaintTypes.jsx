@@ -3,8 +3,9 @@ import DataTable from "react-data-table-component";
 import { PencilIcon, TrashIcon, PlusIcon } from "@heroicons/react/24/outline";
 import Swal from "sweetalert2";
 import axios from "axios";
+import { API_BASE_URL } from "../../config";
 
-const apiBaseUrl = "https://sehirasistanim-backend-production.up.railway.app/SikayetTuru";
+const apiBaseUrl = `${API_BASE_URL}/SikayetTuru`;
 
 export default function ComplaintTypeManagement() {
     const [search, setSearch] = useState("");

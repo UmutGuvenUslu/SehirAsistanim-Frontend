@@ -3,8 +3,9 @@ import axios from "axios";
 import DataTable from "react-data-table-component";
 import { PencilIcon, TrashIcon, PlusIcon } from "@heroicons/react/24/outline";
 import Swal from "sweetalert2";
+import { API_BASE_URL } from "../../config";
 
-const apiBaseUrl = "https://sehirasistanim-backend-production.up.railway.app/BelediyeBirimi";
+const apiBaseUrl = `${API_BASE_URL}/BelediyeBirimi`;
 
 export default function DepartmentManagement() {
     const [search, setSearch] = useState("");

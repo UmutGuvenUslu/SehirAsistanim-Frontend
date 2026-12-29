@@ -17,6 +17,7 @@ import { defaults as defaultControls } from "ol/control";
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { createClient } from '@supabase/supabase-js';
+import { API_BASE_URL } from "../../config";
 
 // Supabase konfigürasyonu
 const supabaseUrl = "https://czpofsdqzrqrhfhalfbw.supabase.co";
@@ -104,7 +105,7 @@ export default function BirimAdminComplaintSolutions() {
   // Fetch complaint types from API
   const getComplaintTypes = async () => {
     try {
-      const res = await axios.get("https://sehirasistanim-backend-production.up.railway.app/SikayetTuru/GetAll");
+      const res = await axios.get(`${API_BASE_URL}/SikayetTuru/GetAll`);
       setComplaintTypes(res.data);
     } catch (err) {
       console.error("Şikayet türleri çekilemedi:", err);
@@ -118,7 +119,7 @@ export default function BirimAdminComplaintSolutions() {
       if (!token || !rolAdiParam) return;
 
       const res = await axios.get(
-        `https://sehirasistanim-backend-production.up.railway.app/SikayetCozum/GetSikayetlerForBirim?roladi=${rolAdiParam}`,
+        `${API_BASE_URL}/SikayetCozum/GetSikayetlerForBirim?roladi=${rolAdiParam}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -251,7 +252,7 @@ export default function BirimAdminComplaintSolutions() {
       try {
         const token = localStorage.getItem("token");
         await axios.delete(
-          `https://sehirasistanim-backend-production.up.railway.app/Sikayet/Delete/${id}`,
+          `${API_BASE_URL}/Sikayet/Delete/${id}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         await getComplaints(rolAdi);
@@ -292,7 +293,7 @@ export default function BirimAdminComplaintSolutions() {
       };
 
       await axios.put(
-        "https://sehirasistanim-backend-production.up.railway.app/Sikayet/Update",
+        `${API_BASE_URL}/Sikayet/Update`,
         payload,
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -375,7 +376,7 @@ export default function BirimAdminComplaintSolutions() {
     console.log("Gönderilen veri:", payload); // Debug için
 
     const response = await axios.post(
-      "https://sehirasistanim-backend-production.up.railway.app/SikayetCozum/AddCozumForm",
+      `${API_BASE_URL}/SikayetCozum/AddCozumForm`,
       payload,
       
     );

@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import photo from "./photo.jpg";
 import { toast } from "react-toastify";
+import { API_BASE_URL } from "../config";
 
 const schema = z.object({
   email: z.string().email("Geçerli bir email girin"),
@@ -31,7 +32,7 @@ export default function Login() {
 
   try {
     const response = await axios.post(
-      "https://sehirasistanim-backend-production.up.railway.app/api/auth/login",
+      `${API_BASE_URL}/api/auth/login`,
       {
         email: data.email,
         password: data.password,

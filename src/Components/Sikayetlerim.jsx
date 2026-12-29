@@ -14,6 +14,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { AuthContext } from "../Context/AuthContext";
 import { Filter, X } from "lucide-react";
+import { API_BASE_URL } from "../config";
 
 export default function Sikayetlerim() {
   const mapRef = useRef(null);
@@ -45,7 +46,7 @@ export default function Sikayetlerim() {
 
   useEffect(() => {
     axios
-      .get("https://sehirasistanim-backend-production.up.railway.app/SikayetTuru/GetAll")
+      .get(`${API_BASE_URL}/SikayetTuru/GetAll`)
       .then((res) => setKategori(res.data))
       .catch(() => console.error("Kategori alınamadı"));
   }, []);
@@ -117,7 +118,7 @@ export default function Sikayetlerim() {
     if (!vectorSource || !Kategori.length) return;
 
     axios
-      .get("https://sehirasistanim-backend-production.up.railway.app/Sikayet/GetAllByUser", {
+      .get(`${API_BASE_URL}/Sikayet/GetAllByUser`, {
         params: { userId },
         headers: { Authorization: `Bearer ${token}` },
       })
