@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useContext } from "react";
-import { Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
-import { toast, ToastContainer } from "react-toastify";
+import React, { useEffect, useContext } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import ProtectedRoute from "./Components/ProtectedRoute"; // ProtectedRoute'ı import et
 import AuthLayout from "./Layouts/AuthLayout"; // AuthLayout importu
@@ -11,7 +11,6 @@ import AdminPanel from "./Components/AdminPages/AdminPanel";
 import NotFoundPage from "./Components/NotFoundPage";
 import Dashboard from "./Components/AdminPages/Dashboard";
 import AdminProfile from "./Components/AdminPages/AdminProfile";
-import Navbar from "./Components/Navbar";
 import Sikayetlerim from "./Components/Sikayetlerim";
 import Hakkimizda from "./Components/Hakkimizda";
 import Profilim from "./Components/Profilim";
@@ -31,29 +30,7 @@ import RolYonetimi from "./Components/AdminPages/RolYonetimi";
 import { AuthContext } from "./Context/AuthContext";
 
 function App() {
-  const navigate = useNavigate();
-  const location = useLocation();
   const { logout } = useContext(AuthContext);
-  const [appUserLocation, setAppUserLocation] = useState(null);
-  const [selectedCoord, setSelectedCoord] = useState(null);
-  const LIMIT_RADIUS = 25000; // 25 km
-
-  // Kullanıcı konumunu al
-  useEffect(() => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const lon = position.coords.longitude;
-          const lat = position.coords.latitude;
-          setAppUserLocation([lon, lat]);
-        },
-        (error) => {
-          console.error("Konum alınamadı:", error);
-          toast.warning("Konum servisleri kapalı. Harita özellikleri sınırlı olabilir.");
-        }
-      );
-    }
-  }, []);
 
   // Token süresi kontrolü
   useEffect(() => {
@@ -77,29 +54,6 @@ function App() {
     }
   }, [logout]);
 
-  const handleSearchResult = (coords) => {
-    if (appUserLocation) {
-      const distance = getDistance(
-        { latitude: appUserLocation[1], longitude: appUserLocation[0] },
-        { latitude: coords[1], longitude: coords[0] }
-      );
-
-      if (distance <= LIMIT_RADIUS) {
-        setSelectedCoord(coords);
-        if (location.pathname !== "/") {
-          navigate("/");
-        }
-      } else {
-        toast.warning("Seçtiğiniz konum 25 km sınırının dışında kaldı.");
-      }
-    } else {
-      setSelectedCoord(coords);
-      if (location.pathname !== "/") {
-        navigate("/");
-      }
-    }
-  };
-
   return (
     <>
       <Routes>
@@ -110,21 +64,7 @@ function App() {
         </Route>
 
         {/* Kullanıcı tarafı */}
-        <Route
-          element={
-            <>
-              <Navbar
-                onSearchResult={handleSearchResult}
-                userLocation={appUserLocation}
-              />
-              <MainLayout
-                selectedCoordinate={selectedCoord}
-                onCoordinateSelect={setSelectedCoord}
-                userLocation={appUserLocation}
-              />
-            </>
-          }
-        >
+        <Route element={<MainLayout />}>
           <Route path="/" />
           <Route path="/sikayetlerim" element={<Sikayetlerim />} />
           <Route path="/hakkimizda" element={<Hakkimizda />} />
